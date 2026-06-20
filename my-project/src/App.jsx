@@ -6,13 +6,10 @@ import {
   Stack,
   IconButton,
   Typography,
-  Link,
   Drawer,
 } from "@mui/material";
 import Section2 from "./Section2";
-import BoltIcon from "@mui/icons-material/Bolt";
 import LanguageIcon from "@mui/icons-material/Language";
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import LightModeOutlinedIcon from "@mui/icons-material/LightModeOutlined";
 import AppsIcon from "@mui/icons-material/Apps";
 import CloseIcon from "@mui/icons-material/Close";
@@ -24,81 +21,21 @@ import Section4 from "./Section4";
 import Section5 from "./Section5";
 import Section6 from "./Section6";
 import Section7 from "./Section7";
-// import Section8 from "./Section8";
 import Section9 from "./Section9";
 import Section10 from "./Section10";
 import Section11 from "./Section11";
+
 const navItems = [
-  {
-    label: "Home",
-    hasDropdown: true,
-    text1: "Home",
-    text2: "About",
-    text3: "Contact",
-  },
-  {
-    label: "Tours",
-    hasDropdown: true,
-    text1: "Tours",
-    text2: "About",
-    text3: "Contact",
-  },
-  {
-    label: "Destinations",
-    hasDropdown: true,
-    text1: "Destinations",
-    text2: "About",
-    text3: "Contact",
-  },
-  {
-    label: "Activities",
-    hasDropdown: true,
-    text1: "Activities",
-    text2: "About",
-    text3: "Contact",
-  },
-  {
-    label: "Hotel",
-    hasDropdown: true,
-    text1: "Hotel",
-    text2: "About",
-    text3: "Contact",
-  },
-  {
-    label: "Rental",
-    hasDropdown: true,
-    text1: "Rental",
-    text2: "About",
-    text3: "Contact",
-  },
-  {
-    label: "Tickets",
-    hasDropdown: true,
-    text1: "Tickets",
-    text2: "About",
-    text3: "Contact",
-  },
-  {
-    label: "Pages",
-    hasDropdown: true,
-    text1: "Pages",
-    text2: "About",
-    text3: "Contact",
-  },
-  {
-    label: "Blog",
-    hasDropdown: true,
-    text1: "Blog",
-    text2: "About",
-    text3: "Contact",
-  },
-  {
-    label: "Contact",
-    hasDropdown: false,
-    text1: "lorem",
-    text2: "lorem",
-    text3: "lorem",
-  },
+  { label: "Home", items: ["Home", "About", "Contact"] },
+  { label: "Tours", items: ["Tours", "About", "Contact"] },
+  { label: "Destinations", items: ["Destinations", "About", "Contact"] },
+  { label: "Activities", items: ["Activities", "About", "Contact"] },
+  { label: "Hotel", items: ["Hotel", "About", "Contact"] },
+  { label: "Rental", items: ["Rental", "About", "Contact"] },
+  { label: "Tickets", items: ["Tickets", "About", "Contact"] },
+  { label: "Pages", items: ["Pages", "About", "Contact"] },
+  { label: "Blog", items: ["Blog", "About", "Contact"] },
+  { label: "Contact", items: [] }, 
 ];
 
 const Header = () => {
@@ -108,17 +45,23 @@ const Header = () => {
   const handleCloseMenu = () => setMobileMenuOpen(false);
 
   return (
-    <Box>
+    // Теги асосӣ бояд position: "relative" дошта бошад, то sticky дар дохили он кор кунад
+    <Box sx={{ position: "relative", minHeight: "100vh" }}>
+      
+      {/* ШАБАКАИ ЧАСПИДА (STICKY NAVBAR) */}
       <Box
+        component="header"
         sx={{
           position: "sticky",
           top: 0,
-          zIndex: 1100,
+          left: 0,
+          right: 0,
+          zIndex: 1200, // Зиёд кардани zIndex, то ки ягон Section аз болои шабака нагузарад
           width: "100%",
           bgcolor: "#ffffff",
           borderBottom: "2px solid #e5e7eb",
           py: 2,
-          boxShadow: "0 4px 12px -2px rgba(0, 0, 0, 0.05)",
+          boxShadow: "0 4px 12px rgba(0, 0, 0, 0.05)",
           transition: "all 0.3s ease",
         }}
       >
@@ -134,34 +77,38 @@ const Header = () => {
               display: "flex",
               justifyContent: "space-between",
               alignItems: "center",
-              gap: 3,
+              gap: 2,
             }}
           >
+            {/* Логотип */}
             <Box
               component="img"
               src={logo}
               alt="Travila Logo"
               sx={{ height: 40 }}
             />
+
+            {/* Меню дар як сатр ва марказ */}
             <Box
               sx={{
                 display: { xs: "none", md: "flex" },
-                gap: "12px",
+                gap: "8px",
                 flex: 1,
                 justifyContent: "center",
-                flexWrap: "wrap",
+                alignItems: "center",
+                flexWrap: "nowrap",
               }}
             >
               {navItems.map((item) => (
                 <HeaderMenuDrop
                   key={item.label}
                   label={item.label}
-                  text1={item.text1}
-                  text2={item.text2}
-                  text3={item.text3}
+                  items={item.items}
                 />
               ))}
             </Box>
+
+            {/* Тугмаҳои рост */}
             <Box
               sx={{
                 display: { xs: "none", md: "flex" },
@@ -172,27 +119,22 @@ const Header = () => {
               <HeaderMenuDrop
                 startIcon={<LanguageIcon sx={{ fontSize: 18 }} />}
                 label="EN"
-                text1="English"
-                text2="Tajik"
-                text3="Russian"
+                items={["English", "Tajik", "Russian"]}
               />
-              <HeaderMenuDrop label="USD" text1="USD" text2="EUR" text3="RUB" />
+              <HeaderMenuDrop label="USD" items={["USD", "EUR", "RUB"]} />
+              
               <IconButton
                 sx={{
                   bgcolor: "#f3f4f6",
                   width: 42,
                   height: 42,
-                  "&:hover": {
-                    bgcolor: "#e5e7eb",
-                    transform: "scale(1.05)",
-                  },
+                  "&:hover": { bgcolor: "#e5e7eb", transform: "scale(1.05)" },
                   transition: "all 0.3s ease",
                 }}
               >
-                <LightModeOutlinedIcon
-                  sx={{ color: "#111827", fontSize: "22px" }}
-                />
+                <LightModeOutlinedIcon sx={{ color: "#111827", fontSize: "22px" }} />
               </IconButton>
+
               <Button
                 sx={{
                   color: "#ffffff",
@@ -203,6 +145,7 @@ const Header = () => {
                   borderRadius: "50px",
                   padding: "8px 18px",
                   textTransform: "none",
+                  whiteSpace: "nowrap",
                   transition: "all 0.3s ease",
                   "&:hover": {
                     bgcolor: "#ffffff",
@@ -215,14 +158,14 @@ const Header = () => {
                 🔐 Sign In
               </Button>
             </Box>
+
+            {/* Бургер барои мобилӣ */}
             <Box sx={{ display: { xs: "flex", md: "none" } }}>
               <IconButton
                 onClick={handleOpenMenu}
                 sx={{
                   bgcolor: "#f3f4f6",
-                  "&:hover": {
-                    bgcolor: "#e5e7eb",
-                  },
+                  "&:hover": { bgcolor: "#e5e7eb" },
                 }}
               >
                 <AppsIcon sx={{ color: "#111827", fontSize: 24 }} />
@@ -232,6 +175,7 @@ const Header = () => {
         </Container>
       </Box>
 
+      {/* Мобилӣ Drawer */}
       <Drawer
         anchor="right"
         open={mobileMenuOpen}
@@ -255,27 +199,12 @@ const Header = () => {
           <Typography sx={{ fontWeight: 700, fontSize: 16, color: "#111827" }}>
             Menu
           </Typography>
-          <IconButton
-            onClick={handleCloseMenu}
-            sx={{
-              color: "#111827",
-              "&:hover": {
-                bgcolor: "#f3f4f6",
-              },
-            }}
-          >
+          <IconButton onClick={handleCloseMenu} sx={{ color: "#111827" }}>
             <CloseIcon />
           </IconButton>
         </Stack>
 
-        <Stack
-          spacing={1}
-          sx={{
-            mb: 4,
-            overflowY: "auto",
-            flexGrow: 1,
-          }}
-        >
+        <Stack spacing={1} sx={{ mb: 4, overflowY: "auto", flexGrow: 1 }}>
           {navItems.map((item) => (
             <Button
               key={item.label}
@@ -290,12 +219,11 @@ const Header = () => {
                 py: 1.2,
                 px: 2,
                 borderRadius: "8px",
-                transition: "all 0.3s ease",
                 "&:hover": {
                   bgcolor: "#f3f4f6",
-                  color: "#000000",
                   transform: "translateX(4px)",
                 },
+                transition: "all 0.3s ease",
               }}
               onClick={handleCloseMenu}
             >
@@ -305,19 +233,19 @@ const Header = () => {
         </Stack>
       </Drawer>
 
-      <Section />
-
-      <Section2 />
-
-      <Section3 />
-      <Section4 />
-      <Section5 />
-      <Section6 />
-      <Section7 />
-      {/* <Section8/> */}
-      <Section9 />
-      <Section10 />
-      <Section11 />
+      {/* БАХШҲОИ САҲИФА, КИ АЗ ЗЕРИ ШАБАКА С К Р О Л Л МЕШАВАНД */}
+      <Box component="main">
+        <Section />
+        <Section2 />
+        <Section3 />
+        <Section4 />
+        <Section5 />
+        <Section6 />
+        <Section7 />
+        <Section9 />
+        <Section10 />
+        <Section11 />
+      </Box>
     </Box>
   );
 };

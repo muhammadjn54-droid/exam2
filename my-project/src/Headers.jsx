@@ -6,10 +6,8 @@ import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 
 export default function HeaderMenuDrop({
   label,
-  text1,
-  text2,
-  text3,
-  startIcon = "",
+  items = [], // Массиви элементҳо, масалан: ["Матни 1", "Матни 2"]
+  startIcon = null,
 }) {
   const id = React.useId();
   const buttonId = `${id}-button`;
@@ -25,6 +23,19 @@ export default function HeaderMenuDrop({
     setAnchorEl(null);
   };
 
+  // Услубҳои умумӣ барои MenuItem, то код такрор нашавад
+  const menuItemStyles = {
+    fontSize: "14px",
+    fontWeight: 500,
+    color: "#4b5563",
+    py: 1,
+    px: 2,
+    "&:hover": {
+      backgroundColor: "#f9fafb",
+      color: "#111827",
+    },
+  };
+
   return (
     <div>
       <Button
@@ -37,22 +48,26 @@ export default function HeaderMenuDrop({
         endIcon={
           <KeyboardArrowDownIcon
             sx={{
-              color: "#111827",
-              transition: "transform 0.3s",
+              color: "#4b5563",
+              fontSize: "16px",
+              marginLeft: "-4px",
+              transition: "transform 0.2s ease",
               transform: open ? "rotate(180deg)" : "rotate(0)",
             }}
           />
         }
         sx={{
-          color: "#111827",
-          fontWeight: 700,
+          color: "#1f2937",
+          fontWeight: 500,
           fontSize: "14px",
           textTransform: "none",
+          padding: "6px 12px",
+          borderRadius: "6px",
           "&:hover": {
-            backgroundColor: "#f3f4f6",
-            color: "#000000",
+            backgroundColor: "rgba(0, 0, 0, 0.04)",
+            color: "#059669",
           },
-          transition: "all 0.3s ease",
+          transition: "all 0.2s ease-in-out",
         }}
       >
         {label}
@@ -69,58 +84,24 @@ export default function HeaderMenuDrop({
           paper: {
             sx: {
               borderRadius: "12px",
-              border: "2px solid #e5e7eb",
-              boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.1)",
-              mt: 1,
+              border: "1px solid #f3f4f6",
+              boxShadow: "0 10px 30px -5px rgba(0, 0, 0, 0.08)",
+              mt: 0.5,
+              minWidth: "160px",
             },
           },
         }}
       >
-        <MenuItem
-          sx={{
-            fontSize: "14px",
-            fontWeight: 600,
-            py: 1.5,
-            px: 2,
-            "&:hover": {
-              backgroundColor: "#f3f4f6",
-              color: "#111827",
-            },
-          }}
-          onClick={handleClose}
-        >
-          {text1}
-        </MenuItem>
-        <MenuItem
-          sx={{
-            fontSize: "14px",
-            fontWeight: 600,
-            py: 1.5,
-            px: 2,
-            "&:hover": {
-              backgroundColor: "#f3f4f6",
-              color: "#111827",
-            },
-          }}
-          onClick={handleClose}
-        >
-          {text2}
-        </MenuItem>
-        <MenuItem
-          sx={{
-            fontSize: "14px",
-            fontWeight: 600,
-            py: 1.5,
-            px: 2,
-            "&:hover": {
-              backgroundColor: "#f3f4f6",
-              color: "#111827",
-            },
-          }}
-          onClick={handleClose}
-        >
-          {text3}
-        </MenuItem>
+        {/* Рендери динамикии элементҳо бо ёрии .map() */}
+        {items.map((item, index) => (
+          <MenuItem
+            key={`${id}-item-${index}`}
+            sx={menuItemStyles}
+            onClick={handleClose}
+          >
+            {item}
+          </MenuItem>
+        ))}
       </Menu>
     </div>
   );
